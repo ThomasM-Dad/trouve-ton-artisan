@@ -5,6 +5,9 @@
 
 USE trouve_ton_artisan;
 
+-- Je force l'UTF-8 pour que les accents soient bien enregistrés
+SET NAMES utf8mb4;
+
 -- -----------------------------------------------------
 -- Catégories (dans l'ordre du menu du header : Bâtiment, Services, Fabrication, Alimentation)
 -- -----------------------------------------------------
