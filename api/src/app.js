@@ -30,5 +30,22 @@ app.get('/api/sante', (req, res) => {
 app.use('/api/categories', categorieRoutes);
 app.use('/api/artisans', artisanRoutes);
 
+// Si aucune route ne correspond à l'adresse demandée, je renvoie une erreur 404 en JSON
+app.use((req, res) => {
+  res.status(404).json({ message: 'Route introuvable' });
+});
+
+// Gestionnaire d'erreurs général : il attrape les erreurs non prévues (ex : JSON mal formé)
+// Il doit rester le TOUT DERNIER app.use du fichier
+app.use((erreur, req, res, next) => {
+  // Une erreur causée par le client (JSON invalide, requête trop grosse...) : je renvoie un 4xx
+  if (erreur.status && erreur.status < 500) {
+    return res.status(erreur.status).json({ message: 'Requête invalide' });
+  }
+  // Pour tout le reste, je garde le détail dans la console et je ne montre rien au client
+  console.error(erreur);
+  res.status(500).json({ message: 'Erreur serveur' });
+});
+
 // J'exporte l'application pour la démarrer dans server.js
 module.exports = app;
